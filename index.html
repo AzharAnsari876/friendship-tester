@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Tester</title>
+    <style>
+body {
+    background: #f9f9ff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+div {
+    max-width: 400px;
+    background: #fff;
+    margin: 60px auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    padding: 32px 24px;
+    text-align: center;
+}
+
+label {
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 8px;
+    color: #4f4f70;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"] {
+    width: 85%;
+    padding: 8px 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #506cf0;
+    outline: none;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 1rem;
+    background: #506cf0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(80,108,240,0.13);
+    transition: background 0.22s;
+}
+
+button:hover {
+    background: #3550c7;
+}
+
+#showScore {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    font-weight: 500;
+    min-height: 22px;
+}
+    </style>
+</head>
+<body>
+    <div style="background-color: lightgreen;">
+    <label for="yourname">Enter Your Name:</label>
+    <input type="text" id="yourname">
+    <br><br>
+    <label for="friend-name">Enter Your Friend's Name:</label>
+    <input type="text" id="friend-name">
+    <br><br>
+    <button id="submit-btn">See Friendship Score</button>
+    </div>
+
+    <div style="background-color:skyblue;">
+        <h3>See Your Friendship Score:</h3>
+    <div id="result_div">
+        <h5></h5>
+    </div>
+    </div>
+
+<script>
+let yourname = document.getElementById("yourname");
+let friend_name = document.getElementById("friend-name");
+let submit_btn = document.getElementById("submit-btn");
+let result_div = document.getElementById("result_div");
+
+submit_btn.addEventListener("click", ()=> {
+    if(yourname.value !== "" && friend_name.value !== "") {
+        result_div.innerHTML = "";
+    let friendship_score = Math.round(Math.random()*100);
+    let heading = document.createElement("h3");
+    heading.textContent = yourname.value + " AND " + friend_name.value + " FRIENDSHIP SCORE IS: " +  friendship_score;
+    result_div.appendChild(heading);
+    let score = document.createElement("p");
+    if (friendship_score > 75) {
+        score.textContent = "Best Friends";
+    }
+    else if (friendship_score > 60) {
+        score.textContent = "Good Friends";
+    }
+    else if (friendship_score > 45) {
+        score.textContent = "Just Friends";
+    }
+    else {
+        score.textContent = "Enemy";
+    }
+    result_div.appendChild(score);
+    }
+});
+</script>
+</body>
+</html>
